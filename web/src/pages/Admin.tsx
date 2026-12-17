@@ -10,9 +10,9 @@ import { applicationLabels } from '../status'
 import { Match, type MatchResult } from '../Match'
 import { AgentTab } from './AdminAgent'
 import Collected from './AdminCollected'
-import { Bell, BookOpen, Code, Database, KeyRound } from 'lucide-react'
+import { BookOpen, Code, Database, KeyRound } from 'lucide-react'
 import { ApiKeys } from './Developers'
-import { NotificationList, Unread } from '../Notifications'
+import { NotificationList } from '../Notifications'
 import Settings from './Settings'
 import AccountMenu from '../AccountMenu'
 import { pageIn } from '../PageTransition'
@@ -37,7 +37,6 @@ const experiences = ['Première expérience', '1 à 2 ans', '3 à 5 ans', '6 à 
 type Tab = 'API' | 'Notifications' | 'Données collectées' | 'Améliorations' | 'Paramètres' | 'Tableau de bord' | 'Pipeline' | 'Agenda' | 'Facturation' | 'Offres' | 'Candidatures' | 'Tests' | 'Entreprises' | 'Candidats' | 'Talia' | 'Pilotage' | 'Équipe' | 'Présélections' | 'Intégrations' | 'Diffusion' | 'Terrain'
 const nav: { tab: Tab; icon: LucideIcon; owner?: boolean }[] = [
   { tab: 'Tableau de bord', icon: LayoutDashboard },
-  { tab: 'Notifications', icon: Bell },
   { tab: 'Agenda', icon: CalendarDays },
   { tab: 'Offres', icon: Briefcase },
   { tab: 'Pipeline', icon: Kanban },
@@ -243,12 +242,12 @@ function Office() {
         <Link to="/" className="office-logo" aria-label="RH EXPERT, voir le site"><Logo dark /></Link>
         <nav aria-label="Back-office">
           {nav.filter((x) => !x.owner || summary.data?.owner).map(({ tab: t, icon: Icon }) => (
-            <button key={t} aria-current={t === tab ? 'page' : undefined} onClick={() => go(t)}><Icon size={19} /> <span>{t === 'Paramètres' ? 'Mot de passe et compte' : t}</span>{t === 'Notifications' && <Unread />}</button>
+            <button key={t} aria-current={t === tab ? 'page' : undefined} onClick={() => go(t)}><Icon size={19} /> <span>{t === 'Paramètres' ? 'Mot de passe et compte' : t}</span></button>
           ))}
           <Link to="/documentation?guide=equipe" className="office-doc"><BookOpen size={19} /> <span>Documentation</span></Link>
         </nav>
       </aside>
-      <AccountMenu settings={() => go('Paramètres')} />
+      <AccountMenu settings={() => go('Paramètres')} notifications={() => go('Notifications')} notificationsOpen={tab === 'Notifications'} />
       <div className="office-main">
         <header className="office-head">
           <div>

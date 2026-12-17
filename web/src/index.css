@@ -917,8 +917,11 @@ html.net::after { content: ''; position: fixed; z-index: 2000; top: 0; left: 0; 
 
 /* Menu de compte, en haut à droite */
 .office { position: relative; }
-.office-side { padding-right: 58px; }
-.account { position: fixed; top: 8px; right: 10px; z-index: 40; }
+.office-side { padding-right: 110px; }
+.account { position: fixed; top: 8px; right: 10px; z-index: 40; display: flex; align-items: center; gap: 8px; }
+.account-bell { position: relative; flex: none; display: grid; place-items: center; width: 46px; height: 46px; min-height: 0; padding: 0; border: 1px solid rgb(255 255 255 / .2); border-radius: 50%; background: rgb(255 255 255 / .1); color: #fff; cursor: pointer; transition: background .2s; }
+.account-bell:hover, .account-bell[aria-current] { background: rgb(255 255 255 / .22); }
+.account-bell .notif-count { position: absolute; top: -3px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; margin: 0; font-size: 11px; }
 .account-btn { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 3px; border: 1px solid rgb(255 255 255 / .2); border-radius: 99px; background: rgb(255 255 255 / .1); color: #fff; cursor: pointer; transition: background .2s; }
 .account-btn:hover, .account-btn[aria-expanded="true"] { background: rgb(255 255 255 / .2); }
 .account-btn .avatar { box-shadow: none; }
@@ -932,7 +935,7 @@ html.net::after { content: ''; position: fixed; z-index: 2000; top: 0; left: 0; 
 .account-pop svg { color: var(--blue); }
 @media (min-width: 1024px) {
   .office-side { padding-right: 14px; }
-  .office-head { padding-right: 310px; }
+  .office-head { padding-right: 366px; }
   .account { position: absolute; top: 24px; right: 28px; }
   .account-btn { padding: 5px 12px 5px 5px; }
   .account-btn > span:not(.avatar) { display: grid; text-align: left; line-height: 1.25; width: 168px; }

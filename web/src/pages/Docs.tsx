@@ -40,7 +40,7 @@ const guides: Record<string, { label: string; intro: string; sections: Section[]
     sections: [
       { title: 'Changer votre mot de passe', steps: ['Ouvrez « Mot de passe et compte » dans le menu de votre espace.', 'Saisissez le mot de passe actuel puis le nouveau.', 'Vos autres appareils sont déconnectés automatiquement.'] },
       { title: 'Activer la double authentification', text: 'Dans la même page, activez la 2FA avec Google Authenticator ou une application équivalente. Conservez les codes de secours affichés à l’activation.' },
-      { title: 'Recevoir les notifications', steps: ['Ouvrez « Notifications » dans le menu.', 'Appuyez sur « Recevoir les alertes sur cet appareil » et acceptez la demande du navigateur.', 'Un candidat est prévenu quand une offre correspond à son profil, une entreprise quand un profil correspond à son recrutement.'] },
+      { title: 'Recevoir les notifications', steps: ['Appuyez sur la clochette, en haut à droite de votre tableau de bord.', 'Appuyez sur « Recevoir les alertes sur cet appareil » et acceptez la demande du navigateur.', 'Un candidat est prévenu quand une offre correspond à son profil, une entreprise quand un profil correspond à son recrutement.'] },
       { title: 'Talia', text: 'Talia est la consultante IA de RH EXPERT. Elle sera disponible dès que son modèle de langage sera branché.' },
     ],
   },
