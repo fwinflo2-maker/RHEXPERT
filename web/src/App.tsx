@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components'
 import Assistant from './Assistant'
 import PageMotion from './PageMotion'
+import ScrollButtons from './ScrollButtons'
 import PageTransition from './PageTransition'
 import AppShell from './AppShell'
 import Home from './pages/Home'
@@ -58,6 +59,7 @@ export default function App() {
       <PageMotion />
       <PageTransition />
       <Assistant />
+      <ScrollButtons />
     </Layout>
   )
 }

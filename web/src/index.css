@@ -466,7 +466,7 @@ body.app-mode .header, body.app-mode .footer { display: none; }
 .office-head time::first-letter { text-transform: uppercase; }
 .office-body { padding: 20px 16px 110px; max-width: 1180px; }
 @media (min-width: 1024px) {
-  .office { grid-template-columns: 244px minmax(0, 1fr); align-content: stretch; }
+  .office { grid-template-columns: 284px minmax(0, 1fr); align-content: stretch; }
   .office-side { height: 100dvh; display: flex; flex-direction: column; padding: 26px 14px 18px; overflow-y: auto; }
   .office-side nav { flex-direction: column; overflow: visible; padding: 34px 0 20px; }
   .office-logo { display: block; padding: 0 10px; }
@@ -1080,3 +1080,15 @@ html.net::after { content: ''; position: fixed; z-index: 2000; top: 0; left: 0; 
 .apikeys .form { margin-top: 14px; }
 .apikeys-fresh { display: grid; gap: 10px; margin-top: 16px; padding: 14px; border-radius: 14px; background: rgb(17 34 65 / .05); }
 .apikeys-fresh code { overflow-wrap: anywhere; font-size: 14px; }
+
+/* Défilement sans barres visibles, avec pastille haut/bas */
+html, .office-side { scrollbar-width: none; }
+html::-webkit-scrollbar, .office-side::-webkit-scrollbar { display: none; }
+.scroll-pill { position: fixed; z-index: 55; right: 31px; bottom: calc(7px + env(safe-area-inset-bottom)); display: grid; padding: 2px; border-radius: 99px; background: rgb(255 255 255 / .9); border: 1px solid #e4e9f1; box-shadow: 0 6px 18px rgb(17 34 65 / .12); opacity: .65; transition: opacity .2s; }
+.scroll-pill:hover, .scroll-pill:focus-within { opacity: 1; }
+.scroll-pill button { display: grid; place-items: center; width: 32px; height: 34px; min-height: 0; padding: 0; border: 0; border-radius: 99px; background: transparent; color: #112241; cursor: pointer; transition: background .2s, opacity .2s; }
+.scroll-pill button:hover:not(:disabled) { background: rgb(17 34 65 / .08); }
+.scroll-pill button:disabled { opacity: .25; cursor: default; }
+.scroll-pill-side { right: auto; left: 242px; bottom: 10px; background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .16); box-shadow: none; }
+.scroll-pill-side button { color: #fff; }
+.scroll-pill-side button:hover:not(:disabled) { background: rgb(255 255 255 / .14); }
