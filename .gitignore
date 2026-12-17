@@ -46,3 +46,13 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# RH EXPERT : jamais sur le dépôt
+code-equipe.txt
+mes-acces.txt
+.env
+.env.*
+.claude/
+node_modules/
+dist/
+*.sqlite
