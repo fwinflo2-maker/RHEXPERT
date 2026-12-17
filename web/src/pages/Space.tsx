@@ -68,7 +68,8 @@ export default function Space() {
   const { me, loading } = useAuth()
   if (loading) return <div className="section wrap" aria-busy="true">Chargement…</div>
   if (!me) return <Navigate to="/connexion" replace />
-  return me.company && !me.admin ? <CompanyAccount me={me} /> : <Dashboard me={me} />
+  if (me.admin) return <Navigate to="/admin" replace />
+  return me.company ? <CompanyAccount me={me} /> : <Dashboard me={me} />
 }
 
 function CompanyAccount({ me }: { me: Me }) {

@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { Bell, BellRing, Briefcase, CheckCheck, Inbox, Send, UserRound, type LucideIcon } from 'lucide-react'
 import { api, json, useAuth } from './auth'
-import AccountMenu from './AccountMenu'
 import { Logo } from './components'
 
 type Item = { id: number; kind: string; title: string; body: string; link: string; createdAt: number; read: boolean }
@@ -110,9 +109,9 @@ export default function NotificationsPage() {
   const { me, loading } = useAuth()
   if (loading) return <div className="section wrap" aria-busy="true">Chargement…</div>
   if (!me) return <div className="section wrap"><Logo /><p>Connectez-vous pour voir vos notifications.</p><Link className="btn" to="/connexion">Me connecter</Link></div>
+  if (me.admin) return <Navigate to="/admin" replace />
   return (
     <>
-      {me.admin && <AccountMenu settings="/espace?onglet=parametres" backOffice />}
       <header className="office-head"><div><h1>Notifications</h1></div></header>
       <div className="office-body"><NotificationList /></div>
     </>

@@ -99,7 +99,9 @@ export default function Offers() {
                     {o.description && <details><summary>Voir la description</summary><p className="pre">{o.description}</p></details>}
                     {notice?.id === o.id && <p className="alert" role="alert">{notice.text}</p>}
                     <div className="actions">
-                      {o.application ? (
+                      {me.admin ? (
+                        <Link className="btn btn-outline" to="/admin">Gérer dans le back-office</Link>
+                      ) : o.application ? (
                         <><span className={`badge ${o.application}`}>Candidature : {applicationLabels[o.application]}</span><Link className="btn btn-outline" to="/espace?onglet=candidatures">Suivre mes candidatures</Link></>
                       ) : me.cv ? (
                         <button className="btn" disabled={sending === o.id} onClick={() => apply(o)}><Send size={17} /> Postuler</button>

@@ -134,6 +134,7 @@ export function mount(api, { auth, limit, fail }) {
   })
 
   api.post('/offers/:id/apply', auth, async (req, res) => {
+    if (await isAdmin(req.user.id)) return fail(res, 403, 'Un compte administrateur ne peut pas postuler à une offre.')
     const open = await query("SELECT 1 FROM offers WHERE id = ? AND status = 'publiee' AND (deadline = '' OR deadline >= ?)", [req.params.id, today()])
     if (!open.length) return fail(res, 404, 'Cette offre n’est plus ouverte aux candidatures.')
     if (!(await query('SELECT 1 FROM cvs WHERE user_id = ?', [req.user.id])).length) return fail(res, 400, 'Déposez votre CV dans « Mon espace » avant de postuler.')

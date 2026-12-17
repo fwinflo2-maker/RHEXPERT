@@ -54,7 +54,7 @@ export const json = (method: string, body: unknown): RequestInit => ({
   body: JSON.stringify(body),
 })
 
-export const home = (me: Me) => (me.company && !me.admin ? '/entreprise' : '/espace')
+export const home = (me: Me) => (me.admin ? '/admin' : me.company ? '/entreprise' : '/espace')
 
 type Ctx = { me: Me | null; loading: boolean; refresh: () => Promise<void> }
 const AuthContext = createContext<Ctx>({ me: null, loading: true, refresh: async () => {} })

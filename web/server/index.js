@@ -20,6 +20,7 @@ import { mount as mountImprovements } from './improvements.js'
 import { mount as mountReset } from './reset.js'
 import { mount as mountAudit } from './audit.js'
 import { mount as mountVeille } from './veille.js'
+import { mount as mountPublicApi } from './publicapi.js'
 import { mount as mountNotifications } from './notifications.js'
 import { mount as mountAccount, secondFactor, accountInfo } from './account.js'
 
@@ -142,6 +143,7 @@ api.get('/me', auth, async (req, res) => {
 
 const FIELDS = ['firstName', 'lastName', 'phone', 'city', 'nationality', 'jobTitle', 'sector', 'education', 'experience', 'availability', 'share', 'skills', 'about']
 api.put('/me/profile', auth, async (req, res) => {
+  if (await isAdmin(req.user.id)) return fail(res, 403, 'Un compte administrateur n’a pas de profil candidat.')
   const data = Object.fromEntries(FIELDS.map((f) => [f, String(req.body?.[f] ?? '').trim().slice(0, f === 'about' ? 2000 : 300)]))
   await query('REPLACE INTO profiles (user_id, data) VALUES (?, ?)', [req.user.id, JSON.stringify(data)])
   res.json(data)
@@ -152,6 +154,7 @@ const TYPES = {
   docx: { mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', magic: '504b0304' },
 }
 api.put('/me/cv', auth, express.raw({ type: () => true, limit: MAX_CV }), async (req, res) => {
+  if (await isAdmin(req.user.id)) return fail(res, 403, 'Un compte administrateur ne dépose pas de CV.')
   let filename = ''
   try { filename = decodeURIComponent(String(req.headers['x-filename'] ?? '')) } catch { /* nom illisible */ }
   filename = filename.replace(/[\\/\x00-\x1f"]/g, '_').slice(-200)
@@ -203,6 +206,7 @@ mountImprovements(api, { auth, limit, fail })
 mountAudit(api, { auth, limit, fail })
 mountVeille(api, { auth, fail })
 mountNotifications(api, { auth, fail })
+mountPublicApi(app, api, { auth, limit, fail })
 mountAccount(api, { auth, limit, fail, hashPassword, checkPassword, currentToken: readToken })
 
 api.use((req, res) => fail(res, 404, 'Introuvable.'))

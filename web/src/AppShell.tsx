@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { BadgeCheck, Bell, Briefcase, ClipboardList, FileText, KeyRound, LayoutDashboard, Send, UserRound } from 'lucide-react'
+import { BadgeCheck, Bell, BookOpen, Briefcase, Code, ClipboardList, FileText, KeyRound, LayoutDashboard, Send, UserRound } from 'lucide-react'
 import { Unread } from './Notifications'
 import { useAuth } from './auth'
 import { Logo } from './components'
@@ -12,9 +12,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const { pathname, search } = useLocation()
   const nav = useRef<HTMLElement>(null)
   const company = Boolean(me?.company && !me.admin)
-  const inside = Boolean(me) && (company
-    ? pathname === '/espace' || pathname === '/notifications' || pathname === '/entreprise' || pathname.startsWith('/entreprise/besoin/')
-    : pathname === '/espace' || pathname === '/notifications' || (pathname === '/offres' && !me?.admin))
+  const inside = Boolean(me) && !me?.admin && (company
+    ? pathname === '/espace' || pathname === '/notifications' || pathname === '/developpeurs' || pathname === '/entreprise' || pathname.startsWith('/entreprise/besoin/')
+    : pathname === '/espace' || pathname === '/notifications' || pathname === '/developpeurs' || pathname === '/offres')
   useLayoutEffect(() => {
     if (!inside) return
     document.body.classList.add('app-mode')
@@ -32,6 +32,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
         { to: '/entreprise', label: 'Tableau de bord', icon: LayoutDashboard, on: pathname === '/entreprise' && !tab },
         { to: '/entreprise?onglet=besoins', label: 'Mes recrutements', icon: ClipboardList, on: pathname.startsWith('/entreprise/besoin/') || (pathname === '/entreprise' && tab === 'besoins') },
         { to: '/notifications', label: 'Notifications', icon: Bell, on: pathname === '/notifications' },
+        { to: '/developpeurs', label: 'API', icon: Code, on: pathname === '/developpeurs' },
+        { to: '/documentation?guide=entreprises', label: 'Documentation', icon: BookOpen, on: false },
         { to: '/espace', label: 'Mot de passe et compte', icon: KeyRound, on: pathname === '/espace' },
       ]
     : [
@@ -42,6 +44,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
         { to: '/espace?onglet=cv', label: 'Mon CV', icon: FileText, on: space('cv') },
         { to: '/espace?onglet=passeport', label: 'Passeport Emploi', icon: BadgeCheck, on: space('passeport') },
         { to: '/notifications', label: 'Notifications', icon: Bell, on: pathname === '/notifications' },
+        { to: '/developpeurs', label: 'API', icon: Code, on: pathname === '/developpeurs' },
+        { to: '/documentation', label: 'Documentation', icon: BookOpen, on: false },
         { to: '/espace?onglet=parametres', label: 'Mot de passe et compte', icon: KeyRound, on: space('parametres') },
       ]
   return (
@@ -54,7 +58,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
       </aside>
-      <AccountMenu settings={company ? '/espace' : '/espace?onglet=parametres'} backOffice={me?.admin} />
+      <AccountMenu settings={company ? '/espace' : '/espace?onglet=parametres'} />
       <div className="office-main">{children}</div>
     </div>
   )

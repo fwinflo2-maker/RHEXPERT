@@ -88,7 +88,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
         </div>
         <p className="wrap footer-note">© {new Date().getFullYear()} RH EXPERT — Conseil &amp; Recrutement</p>
-        <p className="wrap footer-legal"><Link to="/confidentialite">Confidentialité</Link><Link to="/conditions">Conditions d’utilisation</Link><Link to="/mentions-legales">Mentions légales</Link></p>
+        <p className="wrap footer-legal"><Link to="/confidentialite">Confidentialité</Link><Link to="/conditions">Conditions d’utilisation</Link><Link to="/mentions-legales">Mentions légales</Link><Link to="/documentation">Documentation</Link><Link to="/documentation?guide=api">API</Link></p>
       </footer>
     </>
   )

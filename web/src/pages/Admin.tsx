@@ -10,7 +10,8 @@ import { applicationLabels } from '../status'
 import { Match, type MatchResult } from '../Match'
 import { AgentTab } from './AdminAgent'
 import Collected from './AdminCollected'
-import { Bell, Database, KeyRound } from 'lucide-react'
+import { Bell, BookOpen, Code, Database, KeyRound } from 'lucide-react'
+import { ApiKeys } from './Developers'
 import { NotificationList, Unread } from '../Notifications'
 import Settings from './Settings'
 import AccountMenu from '../AccountMenu'
@@ -33,7 +34,7 @@ type Candidate = { id: number; email: string; createdAt: number; profile: Record
 const statusLabels: Record<string, string> = { a_valider: 'À valider', brouillon: 'Brouillon', publiee: 'Publiée', fermee: 'Fermée' }
 const contracts = ['CDI', 'CDD', 'Stage', 'Alternance', 'Intérim', 'Prestation']
 const experiences = ['Première expérience', '1 à 2 ans', '3 à 5 ans', '6 à 10 ans', 'Plus de 10 ans']
-type Tab = 'Notifications' | 'Données collectées' | 'Améliorations' | 'Paramètres' | 'Tableau de bord' | 'Pipeline' | 'Agenda' | 'Facturation' | 'Offres' | 'Candidatures' | 'Tests' | 'Entreprises' | 'Candidats' | 'Talia' | 'Pilotage' | 'Équipe' | 'Présélections' | 'Intégrations' | 'Diffusion' | 'Terrain'
+type Tab = 'API' | 'Notifications' | 'Données collectées' | 'Améliorations' | 'Paramètres' | 'Tableau de bord' | 'Pipeline' | 'Agenda' | 'Facturation' | 'Offres' | 'Candidatures' | 'Tests' | 'Entreprises' | 'Candidats' | 'Talia' | 'Pilotage' | 'Équipe' | 'Présélections' | 'Intégrations' | 'Diffusion' | 'Terrain'
 const nav: { tab: Tab; icon: LucideIcon; owner?: boolean }[] = [
   { tab: 'Tableau de bord', icon: LayoutDashboard },
   { tab: 'Notifications', icon: Bell },
@@ -54,6 +55,7 @@ const nav: { tab: Tab; icon: LucideIcon; owner?: boolean }[] = [
   { tab: 'Améliorations', icon: Lightbulb, owner: true },
   { tab: 'Facturation', icon: Wallet, owner: true },
   { tab: 'Équipe', icon: UserCog, owner: true },
+  { tab: 'API', icon: Code, owner: true },
   { tab: 'Paramètres', icon: KeyRound },
 ]
 
@@ -243,6 +245,7 @@ function Office() {
           {nav.filter((x) => !x.owner || summary.data?.owner).map(({ tab: t, icon: Icon }) => (
             <button key={t} aria-current={t === tab ? 'page' : undefined} onClick={() => go(t)}><Icon size={19} /> <span>{t === 'Paramètres' ? 'Mot de passe et compte' : t}</span>{t === 'Notifications' && <Unread />}</button>
           ))}
+          <Link to="/documentation?guide=equipe" className="office-doc"><BookOpen size={19} /> <span>Documentation</span></Link>
         </nav>
       </aside>
       <AccountMenu settings={() => go('Paramètres')} />
@@ -258,6 +261,8 @@ function Office() {
           {error && <p className="alert" role="alert" style={{ marginBottom: 16 }}>{error}</p>}
           {tab === 'Paramètres' ? (
             me && <Settings me={me} />
+          ) : tab === 'API' ? (
+            <ApiKeys />
           ) : tab === 'Notifications' ? (
             <NotificationList />
           ) : tab === 'Données collectées' ? (

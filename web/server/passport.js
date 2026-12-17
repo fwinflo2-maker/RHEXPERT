@@ -1,5 +1,6 @@
 import crypto from 'node:crypto'
 import { query } from './db.js'
+import { isAdmin } from './admin.js'
 
 // Seuls ces champs sont publics. Téléphone, e-mail et CV ne le sont jamais.
 const PUBLIC = ['firstName', 'lastName', 'city', 'jobTitle', 'sector', 'education', 'experience', 'availability', 'skills', 'about']
@@ -11,6 +12,7 @@ export function mount(api, { auth, fail }) {
   })
 
   api.post('/me/passport', auth, async (req, res) => {
+    if (await isAdmin(req.user.id)) return fail(res, 403, 'Un compte administrateur n’a pas de Passeport Emploi.')
     const [row] = await query('SELECT data FROM profiles WHERE user_id = ?', [req.user.id])
     const profile = row ? JSON.parse(row.data) : {}
     if (!profile.firstName || !profile.jobTitle) return fail(res, 400, 'Renseignez et enregistrez au moins votre prénom et le poste recherché, puis réessayez.')

@@ -22,6 +22,8 @@ import Test from './pages/Test'
 import Passport from './pages/Passport'
 import Field from './pages/Field'
 import NotificationsPage from './Notifications'
+import Docs from './pages/Docs'
+import Developers from './pages/Developers'
 
 export default function App() {
   return (
@@ -42,6 +44,8 @@ export default function App() {
         <Route path="/espace" element={<Space />} />
         <Route path="/offres" element={<Offers />} />
         <Route path="/notifications" element={<NotificationsPage />} />
+        <Route path="/documentation" element={<Docs />} />
+        <Route path="/developpeurs" element={<Developers />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/terrain" element={<Field />} />
         <Route path="/p/:slug" element={<Passport />} />
