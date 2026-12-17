@@ -462,7 +462,7 @@ body.app-mode .header, body.app-mode .footer { display: none; }
 .office-head > * { position: relative; z-index: 1; }
 .office-head h1 { font-size: clamp(1.45rem, 3vw, 2rem); }
 .office-head p { display: flex; gap: 6px; align-items: center; margin: 0 0 4px; font: 600 12px var(--head); letter-spacing: .08em; text-transform: uppercase; color: #a9dcec; }
-.office-head time { font-size: 13.5px; color: #e1ebf6; }
+.office-head time { display: block; margin-top: 6px; font-size: 14px; color: #d5e4f3; }
 .office-head time::first-letter { text-transform: uppercase; }
 .office-body { padding: 20px 16px 110px; max-width: 1180px; }
 @media (min-width: 1024px) {

@@ -253,8 +253,8 @@ function Office() {
           <div>
             <p>{summary.data?.owner ? <><Crown size={15} /> Propriétaire</> : 'Équipe RH EXPERT'}</p>
             <h1>{tab}</h1>
+            <time>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</time>
           </div>
-          <time>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</time>
         </header>
         <div className="office-body">
           {error && <p className="alert" role="alert" style={{ marginBottom: 16 }}>{error}</p>}
