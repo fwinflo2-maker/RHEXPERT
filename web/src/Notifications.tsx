@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Bell, BellRing, Briefcase, CheckCheck, Inbox, Send, UserRound, type LucideIcon } from 'lucide-react'
 import { api, json, useAuth } from './auth'
@@ -71,6 +71,35 @@ function PushSwitch() {
     <div className="notif-push">
       <button type="button" className={on ? 'btn btn-outline' : 'btn'} onClick={toggle}><BellRing size={18} /> {on ? 'Couper les alertes sur cet appareil' : 'Recevoir les alertes sur cet appareil'}</button>
       {error && <p className="alert" role="alert">{error}</p>}
+    </div>
+  )
+}
+
+/** Cloche du tableau de bord : un clic ouvre les notifications du compte, sans changer de page. */
+export function NotificationBell({ all, active }: { all: string | (() => void); active?: boolean }) {
+  const [shown, setShown] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!shown) return
+    const outside = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setShown(false) }
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setShown(false) }
+    document.addEventListener("pointerdown", outside)
+    document.addEventListener("keydown", key)
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", key) }
+  }, [shown])
+  const close = () => setShown(false)
+  return (
+    <div className="bell" ref={root}>
+      <button type="button" className="account-bell" aria-label="Notifications" title="Notifications" aria-expanded={shown} aria-current={active || undefined} onClick={() => setShown(!shown)}><Bell size={20} /><Unread /></button>
+      {shown && (
+        <div className="bell-pop" role="dialog" aria-label="Notifications">
+          <strong>Notifications</strong>
+          <NotificationList open={close} />
+          {typeof all === "string"
+            ? <Link className="bell-all" to={all} onClick={close}>Voir toutes les notifications</Link>
+            : <button type="button" className="bell-all" onClick={() => { close(); all() }}>Voir toutes les notifications</button>}
+        </div>
+      )}
     </div>
   )
 }

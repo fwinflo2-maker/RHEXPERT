@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, ChevronDown, ExternalLink, LogOut, Settings as Cog, ShieldCheck } from 'lucide-react'
+import { ChevronDown, ExternalLink, LogOut, Settings as Cog, ShieldCheck } from 'lucide-react'
 import { api, useAuth } from './auth'
 import { Avatar } from './pages/Settings'
-import { Unread } from './Notifications'
+import { NotificationBell } from './Notifications'
 
 /** Menu de compte en haut à droite de l'application. */
 export default function AccountMenu({ settings, backOffice, notifications, notificationsOpen }: { settings: string | (() => void); backOffice?: boolean; notifications: string | (() => void); notificationsOpen?: boolean }) {
@@ -27,9 +27,7 @@ export default function AccountMenu({ settings, backOffice, notifications, notif
   }
   return (
     <div className="account" ref={root}>
-      {typeof notifications === "string"
-        ? <Link to={notifications} className="account-bell" aria-label="Notifications" title="Notifications" aria-current={notificationsOpen ? "page" : undefined}><Bell size={20} /><Unread /></Link>
-        : <button type="button" className="account-bell" aria-label="Notifications" title="Notifications" aria-current={notificationsOpen ? "page" : undefined} onClick={notifications}><Bell size={20} /><Unread /></button>}
+      <NotificationBell all={notifications} active={notificationsOpen} />
       <button type="button" className="account-btn" aria-expanded={open} aria-label="Mon compte" onClick={() => setOpen(!open)}>
         <Avatar me={me} size={38} />
         <span><strong>{name}</strong><small>{me.email}</small></span>

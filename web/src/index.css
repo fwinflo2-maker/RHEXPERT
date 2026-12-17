@@ -921,6 +921,12 @@ html.net::after { content: ''; position: fixed; z-index: 2000; top: 0; left: 0; 
 .account { position: fixed; top: 8px; right: 10px; z-index: 40; display: flex; align-items: center; gap: 8px; }
 .account-bell { position: relative; flex: none; display: grid; place-items: center; width: 46px; height: 46px; min-height: 0; padding: 0; border: 1px solid rgb(255 255 255 / .2); border-radius: 50%; background: rgb(255 255 255 / .1); color: #fff; cursor: pointer; transition: background .2s; }
 .account-bell:hover, .account-bell[aria-current] { background: rgb(255 255 255 / .22); }
+.bell { display: flex; }
+.bell-pop { position: absolute; right: 0; top: calc(100% + 8px); width: 380px; max-width: calc(100vw - 20px); max-height: min(520px, calc(100dvh - 110px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: grid; gap: 12px; padding: 14px; background: #fff; color: var(--navy); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 16px 36px rgb(17 34 65 / .16); }
+.bell-pop::-webkit-scrollbar { display: none; }
+.bell-pop > strong { font: 600 15px var(--head); }
+.bell-pop .notif .btn { min-height: 40px; font-size: 13px; }
+.bell-all { display: flex; align-items: center; justify-content: center; min-height: 40px; border: 0; border-radius: 10px; background: var(--soft); color: var(--blue); font: 600 13.5px var(--head); cursor: pointer; }
 .account-bell .notif-count { position: absolute; top: -3px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; margin: 0; font-size: 11px; }
 .account-btn { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 3px; border: 1px solid rgb(255 255 255 / .2); border-radius: 99px; background: rgb(255 255 255 / .1); color: #fff; cursor: pointer; transition: background .2s; }
 .account-btn:hover, .account-btn[aria-expanded="true"] { background: rgb(255 255 255 / .2); }
